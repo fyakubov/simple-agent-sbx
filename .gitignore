@@ -1,0 +1,22 @@
+# user configuration
+.env
+compose.override.yaml
+
+# editors
+.idea/
+.vscode/
+.fleet/
+.zed/
+.cursor/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.#*
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,45 @@
+name: sbx-claude
+
+services:
+  claude:
+    build:
+      context: .
+      args:
+        CLAUDE_CODE_VERSION: ${CLAUDE_CODE_VERSION:-2.1.345}   # the pin; .env overrides it
+    container_name: sbx-claude
+    hostname: sbx-claude
+
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    working_dir: /work
+
+    restart: unless-stopped
+    command: ["sleep", "infinity"]   # idle; sessions start with docker exec
+
+    environment:
+      TERM: xterm-256color
+      DISABLE_AUTOUPDATER: "1"
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"   # no telemetry or error reports
+    env_file:
+      - .env
+
+    volumes:
+      - claude-home:/home/node
+
+      # Project drop zone, filled by the mount aliases (root README.md)
+      - type: bind
+        source: ${HOME}/.sbx/work
+        target: /work
+        bind:
+          propagation: rslave   # host mounts made later show up inside
+          create_host_path: false
+
+volumes:
+  claude-home:   # settings, credentials, sessions; kept on the host, outside the repo
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${HOME}/.sbx/claude_home
