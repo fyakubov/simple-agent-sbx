@@ -95,6 +95,7 @@ Mounts are host state, not container state.
 | Folder | Agent | Setup and use |
 |---|---|---|
 | `sbx_claude/` | Claude Code | [sbx_claude/USAGE.md](sbx_claude/USAGE.md) |
+| `sbx_codex/` | Codex | [sbx_codex/USAGE.md](sbx_codex/USAGE.md) |
 
 ## Notes
 
@@ -108,7 +109,7 @@ The Agent's work should be reviewed before it is run on the host. Anything it wr
 
 ## AI use disclosure
 
-The sandbox design and its configuration are the author's. `README.md`, each Agent's `USAGE.md` and the comments in the config files were heavily edited with LLM tools, under the author's direction.
+The sandbox design and its configuration are the author's. The configuration was linted with LLM tools, which also researched and wrote some environment settings under the author's direction. `README.md` and each Agent's `USAGE.md` were written or heavily edited with LLM tools, under the author's direction.
 
 ## License
 

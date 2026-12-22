@@ -1,0 +1,12 @@
+# Requirements: enforced; the user config, profiles and CLI flags cannot override them.
+# A conflicting value falls back to an allowed one, and Codex says so.
+
+# The container is the sandbox. Codex requires read-only to be allowed;
+# config.toml starts it in danger-full-access.
+allowed_sandbox_modes = ["read-only", "danger-full-access"]
+allowed_approval_policies = ["never"]
+
+check_for_update_on_startup = false   # the version is pinned in compose.yaml
+
+[feedback]
+enabled = false   # no feedback uploads

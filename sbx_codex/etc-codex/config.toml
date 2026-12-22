@@ -1,0 +1,11 @@
+# System config: defaults. ~/.codex/config.toml in the home overrides it.
+# Settings that must not change are locked in requirements.toml.
+
+# The container is the sandbox: Codex's own sandbox and approval prompts are off.
+# requirements.toml limits both; set here so Codex starts with these values.
+sandbox_mode = "danger-full-access"
+approval_policy = "never"
+
+# Cannot be locked in requirements.toml.
+[analytics]
+enabled = false

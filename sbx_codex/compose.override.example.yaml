@@ -1,0 +1,25 @@
+# Permanent mounts. Copy to compose.override.yaml (gitignored); Compose merges it in.
+# Apply with `docker compose up -d`: it recreates the container and ends running sessions.
+# Use /mount/<name>; /work belongs to the mount aliases.
+# create_host_path: false makes a mistyped path an error instead of a new root-owned folder.
+
+services:
+  codex:
+    volumes:
+      # Read-only files
+      - type: bind
+        source: ${HOME}/some-reference
+        target: /mount/some-reference
+        read_only: true
+        bind: { create_host_path: false }
+
+      # Writable repo, its .git read-only on top
+      - type: bind
+        source: ${HOME}/some-project
+        target: /mount/some-project
+        bind: { create_host_path: false }
+      - type: bind
+        source: ${HOME}/some-project/.git
+        target: /mount/some-project/.git
+        read_only: true
+        bind: { create_host_path: false }
