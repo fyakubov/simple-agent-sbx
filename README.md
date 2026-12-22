@@ -96,6 +96,7 @@ Mounts are host state, not container state.
 |---|---|---|
 | `sbx_claude/` | Claude Code | [sbx_claude/USAGE.md](sbx_claude/USAGE.md) |
 | `sbx_codex/` | Codex | [sbx_codex/USAGE.md](sbx_codex/USAGE.md) |
+| `sbx_agy/` | Antigravity CLI | [sbx_agy/USAGE.md](sbx_agy/USAGE.md) |
 
 ## Notes
 
